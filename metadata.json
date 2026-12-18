@@ -1,0 +1,6 @@
+{
+  "name": "Luancer & Co. — Stato Operativo",
+  "description": "Stato di disponibilità in tempo reale per i clienti di Luancer and Co., con pannello di gestione protetto da PIN e sincronizzazione cloud.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

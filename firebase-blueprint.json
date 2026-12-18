@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "AvailabilityStatus": {
+      "title": "AvailabilityStatus",
+      "description": "Public real-time availability status of Luancer and Co.",
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["available", "vacation"],
+          "description": "Current operational status: available or vacation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest status change."
+        }
+      },
+      "required": ["state", "updatedAt"]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Protected administrator configuration storing the SHA-256 hash of the 4-digit PIN.",
+      "type": "object",
+      "properties": {
+        "pinHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hexadecimal digest of the 4-digit admin PIN."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest PIN update."
+        }
+      },
+      "required": ["pinHash", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized administrator UID marker.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Role identifier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        }
+      },
+      "required": ["role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/availability/{statusId}": {
+      "schema": { "$ref": "#/entities/AvailabilityStatus" },
+      "description": "Stores the public availability state at /availability/current."
+    },
+    "/admin_config/{configId}": {
+      "schema": { "$ref": "#/entities/AdminSettings" },
+      "description": "Stores the protected admin PIN hash at /admin_config/settings."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Stores authorized admin UIDs."
+    }
+  }
+}
